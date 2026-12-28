@@ -23,7 +23,7 @@ def process_data(df): # pass dataframe object
     "YES":1,
     "NO":0
     })
-    processed_df[["gender","lung_cancer"]] = df[["gender","lung_cancer"]].astype(int)
+    processed_df[["gender","lung_cancer"]] = processed_df[["gender","lung_cancer"]].astype(int)
 
     return processed_df
 
