@@ -80,14 +80,14 @@ $$
 ### 2. Binary Cross-Entropy Cost Function
 
 Measures the difference between predicted probabilities and actual labels.
+
 $$
-\begin{aligned}
 J(w,b) = -\frac{1}{m}\sum_{i=1}^{m}
-\Big[
-&y^{(i)}\log\left(f_{w,b}(x^{(i)})\right) \\
-&+ (1-y^{(i)})\log\left(1-f_{w,b}(x^{(i)})\right)
-\Big]
-\end{aligned}
+\left[
+y^{(i)}\log\left(f_{w,b}(x^{(i)})\right)
++
+(1-y^{(i)})\log\left(1-f_{w,b}(x^{(i)})\right)
+\right]
 $$
 
 ### 3. Gradient Calculation
