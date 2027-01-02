@@ -72,7 +72,7 @@ Maps the linear combination of input features to a probability between 0 and 1.
 
 $$
 \begin{aligned}
-f_{w,b}(x) &= \frac{1}{1 + e^{-z}} \\[8pt]
+f_{w,b}(x) &= \frac{1}{1 + e^{-z}} \\
             &= \frac{1}{1 + e^{-(w^T x + b)}}
 \end{aligned}
 $$
@@ -100,7 +100,7 @@ Iteratively updates the model parameters to minimize the cost function.
 
 $$
 \begin{aligned}
-w_j &:= w_j - \alpha \frac{\partial J(w,b)}{\partial w_j} \\[10pt]
+w_j &:= w_j - \alpha \frac{\partial J(w,b)}{\partial w_j} \\
 b &:= b - \alpha \frac{\partial J(w,b)}{\partial b}
 \end{aligned}
 $$
