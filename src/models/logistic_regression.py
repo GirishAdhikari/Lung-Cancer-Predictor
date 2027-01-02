@@ -2,9 +2,10 @@ import numpy as np
 import math
 
 class LogisticRegression():
-    def __init__(self, learning_rate = 0.01, iterations = 10000):
+    def __init__(self, learning_rate = 0.01, iterations = 10000, threshold=0.5):
         self.learning_rate = learning_rate
         self.iterations = iterations
+        self.threshold = threshold
 
         # initialize parameters
         self.weights = None
@@ -26,14 +27,16 @@ class LogisticRegression():
         Z = self.calculate_z(X)
         probability = self.sigmoid(Z)
 
-        return probability
+        prediction = (probability>= self.threshold).astype(int)
+
+        return prediction, probability
 
     def cost_function(self,X,y):
         cost = 0
         m = X.shape[0]
         # formula: J_wb = -1/m*sum(0 to m): [y_i*log(y_pi) + (1-y_i)*log(1-y_pi)]
 
-        f_wb = self.predict(X)
+        _,f_wb = self.predict(X)
         for i in range(m):
             cost = cost + (y[i]*(math.log(f_wb[i])) + (1-y[i])*math.log(1-f_wb[i]))
         cost = -(1/m)*cost
@@ -48,11 +51,11 @@ class LogisticRegression():
         dj_db = 0
 
         for i in range(m):
-            f_wb_i = self.predict(X[i])
-            err = f_wb_i - y[i]
+            _,f_wb_i = self.predict(X[i])
+            err_i = f_wb_i - y[i]
             for j in range(n):
-                dj_dw[j] = dj_dw[j] + err*X[i,j]
-            dj_db = dj_db + err
+                dj_dw[j] = dj_dw[j] + err_i*X[i,j]
+            dj_db = dj_db + err_i
 
         dj_dw = dj_dw/m
         dj_db = dj_db/m

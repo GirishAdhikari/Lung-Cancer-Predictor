@@ -29,7 +29,7 @@ def process_data(df): # pass dataframe object
 
 def split_data(df):
     
-    np.random.seed(42)
+    np.random.seed(60)
     
     train_portion = 0.8 # 80% train 20% test
     m = df.shape[0]
@@ -69,3 +69,26 @@ def create_matrix(X_df,y_df):
     y = y_df.to_numpy()
 
     return X,y
+
+def pipeline(path,model):
+    df = load_data(path)
+    df2 = process_data(df)
+    df_train, df_test = split_data(df2)
+
+    # for training dataset
+    X_train_df,y_train_df = split_features_target(df_train)
+    X_train_df,_,_ = normalize_age(X_train_df,mean_v=model.age_mean,std_v=model.age_std)
+
+    X_train,y_train = create_matrix(X_train_df,y_train_df)
+
+
+    # for testing dataset
+    X_test_df,y_test_df = split_features_target(df_test)
+    X_test_df,_,_ = normalize_age(X_test_df,mean_v=model.age_mean,std_v=model.age_std)
+
+    X_test,y_test = create_matrix(X_test_df,y_test_df)
+
+
+    # return all 4 matrices in order: X_train,y_train,X_test,y_test
+
+    return X_train,y_train,X_test,y_test
